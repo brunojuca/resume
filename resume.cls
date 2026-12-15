@@ -32,38 +32,29 @@
 \RequirePackage[utf8]{inputenc}
 \RequirePackage[margin=.5in,footskip=12pt,heightrounded]{geometry}
 \RequirePackage{titlesec}
-\RequirePackage[usenames,dvipsnames]{color}
+\RequirePackage[dvipsnames]{xcolor}
 \RequirePackage{enumitem}
 \RequirePackage{fancyhdr}
 \RequirePackage[\resume@babel]{babel}
 \RequirePackage{tabularx}
-\RequirePackage[normalem]{ulem}
 \RequirePackage[hidelinks,unicode,pdflang=\resume@pdflang]{hyperref}
-\renewcommand{\ULdepth}{3.3pt}
 
 %----------ATS / MACHINE READABILITY----------
 % Map every glyph to real Unicode so copied/extracted text is clean.
 \input{glyphtounicode}
-% Ligatures render as one glyph but extract as plain letters
-% ("Scientific", not "Scienti<U+FB01>c"), which keyword matchers need.
-\pdfglyphtounicode{fi}{0066 0069}
-\pdfglyphtounicode{fl}{0066 006C}
-\pdfglyphtounicode{ff}{0066 0066}
-\pdfglyphtounicode{ffi}{0066 0066 0069}
-\pdfglyphtounicode{ffl}{0066 0066 006C}
-% Open Sans names its ligature glyphs by code point
-\pdfglyphtounicode{uniFB00}{0066 0066}
-\pdfglyphtounicode{uniFB01}{0066 0069}
-\pdfglyphtounicode{uniFB02}{0066 006C}
-\pdfglyphtounicode{uniFB03}{0066 0066 0069}
-\pdfglyphtounicode{uniFB04}{0066 0066 006C}
 \pdfgentounicode=1
 
 %----------FONT----------
-% \RequirePackage{lmodern}
-\RequirePackage[default]{opensans}
-\renewcommand{\seriesdefault}{l}
-\renewcommand{\bfdefault}{m}
+% Source Sans Pro: its ligatures are named per the Adobe Glyph List,
+% so glyphtounicode maps them to plain letters with no extra setup.
+% Alternatives that also extract cleanly: \RequirePackage{lmodern} (classic LaTeX),
+% \RequirePackage{XCharter} (serif), \RequirePackage[default]{FiraSans}.
+\RequirePackage[default,semibold,regular]{sourcesanspro}
+
+%----------COLORS----------
+% Grayscale only. accent is used for section titles and rules.
+\definecolor{accent}{gray}{0}
+\definecolor{muted}{gray}{0.35}
 
 %----------PAGE STYLE----------
 \pagestyle{fancy}
@@ -79,8 +70,8 @@
 
 % Sections formatting
 \titleformat{\section}{
-  \vspace{-5pt}\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-3pt}]
+  \vspace{-5pt}\raggedright\large\bfseries\color{accent}
+}{}{0em}{}[{\color{accent}\titlerule[0.6pt]} \vspace{-3pt}]
 
 %----------INPUT WITH EXAMPLE FALLBACK----------
 % \resumeinput{content/en} loads content/en.tex if it exists,
@@ -111,11 +102,11 @@
 \newcommand{\resumetitle}[1]{\renewcommand{\resume@title}{#1}}
 
 % Separator between contact items
-\newcommand{\resume@sep}{ $|$ }
+\newcommand{\resume@sep}{ {\color{muted}$|$} }
 \newcommand{\resume@contact}[2]{%
   \ifx\resume@first\relax\else\resume@sep\fi
   \let\resume@first\@undefined
-  \href{#1}{\uline{#2}}}
+  \href{#1}{#2}}
 
 % Header: name + contact line (all plain, selectable text; no icons)
 \newcommand{\makeheader}{%
@@ -125,7 +116,7 @@
   }%
   \edef\resume@tel{\expandafter\zap@space\resume@phone{} \@empty}%
   \begin{center}
-    \textbf{\Huge\resume@name} \\ \vspace{5pt}
+    {\Huge\bfseries\resume@name} \\ \vspace{5pt}
     \small
     \let\resume@first\relax
     \ifx\resume@phone\@empty\else\resume@contact{tel:\resume@tel}{\resume@phone}\fi
@@ -138,8 +129,9 @@
 
 % Optional summary paragraph under the header
 \newcommand{\summary}[1]{%
-  \vspace{-6pt}
+  \vspace{-2pt}
   {\small #1\par}
+  \vspace{2pt}
 }
 
 %----------ENTRY COMMANDS----------
@@ -154,7 +146,7 @@
   \vspace{-2pt}\item
     \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
       \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
+      \textit{\small#3} & {\color{muted}\textit{\small #4}} \\
     \end{tabular*}\vspace{-7pt}
 }
 
