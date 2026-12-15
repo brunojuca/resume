@@ -119,7 +119,10 @@
     {\Huge\bfseries\resume@name} \\ \vspace{5pt}
     \small
     \let\resume@first\relax
+    % Public builds (make publish) define \resumepublic to leave the phone out.
+    \ifdefined\resumepublic\else
     \ifx\resume@phone\@empty\else\resume@contact{tel:\resume@tel}{\resume@phone}\fi
+    \fi
     \ifx\resume@email\@empty\else\resume@contact{mailto:\resume@email}{\resume@email}\fi
     \ifx\resume@linkedin\@empty\else\resume@contact{https://linkedin.com/in/\resume@linkedin}{linkedin.com/in/\resume@linkedin}\fi
     \ifx\resume@github\@empty\else\resume@contact{https://github.com/\resume@github}{github.com/\resume@github}\fi

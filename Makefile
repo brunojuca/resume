@@ -3,7 +3,8 @@
 # Build every language:  make
 # One language:          make en   |   make pt
 # Example PDFs:          make examples  (placeholder data -> examples/, committed for the README)
-# Copy to website:       make publish WEBSITE=../website   (-> $(WEBSITE)/cv/resume-<lang>.pdf)
+# Public (no phone):     make public    -> build/resume-<lang>.public.pdf
+# Copy to website:       make publish WEBSITE=../website   (public versions -> $(WEBSITE)/cv/cv-<lang>.pdf)
 # Live rebuild:          make watch LANG_=en
 # Clean:                 make clean
 LANGS    := en pt
@@ -29,9 +30,12 @@ examples:
 	$(foreach l,$(LANGS),$(LATEXMK) -jobname=resume-$(l).example -usepretex='\def\resumeexamples{}' resume-$(l).tex && cp $(OUT)/resume-$(l).example.pdf examples/resume-$(l).pdf &&) true
 	pdftoppm -r 150 -png -singlefile examples/resume-en.pdf examples/resume-en
 
-publish: all
+public:
+	$(foreach l,$(LANGS),$(LATEXMK) -jobname=resume-$(l).public -usepretex='\def\resumepublic{}' resume-$(l).tex &&) true
+
+publish: public
 	mkdir -p $(WEBSITE)/cv
-	$(foreach l,$(LANGS),cp $(OUT)/resume-$(l).pdf $(WEBSITE)/cv/resume-$(l).pdf &&) true
+	$(foreach l,$(LANGS),cp $(OUT)/resume-$(l).public.pdf $(WEBSITE)/cv/cv-$(l).pdf &&) true
 
 watch:
 	$(LATEXMK) -pvc resume-$(or $(LANG_),en).tex
@@ -39,4 +43,4 @@ watch:
 clean:
 	rm -rf $(OUT)
 
-.PHONY: all $(LANGS) init examples publish watch clean
+.PHONY: all $(LANGS) init examples public publish watch clean
