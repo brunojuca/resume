@@ -4,3 +4,10 @@
 *.fdb_latexmk
 *.fls
 *.gz
+build/
+*.synctex.gz
+
+# Personal data: only the *.example.tex versions are committed
+personal.tex
+content/en.tex
+content/pt.tex
